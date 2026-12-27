@@ -4,7 +4,13 @@
 
 Agent names describe durable responsibility boundaries. A named role may invoke several models; several roles may share one model service. Responsibilities are not permissions, runtime availability, or proof of deployment.
 
-## Established design roles
+## D01 and D02 decisions
+
+ADAM is the human operator. A digital twin cannot authorize actions. MUNDO defines the operating world and its boundaries. LUMINARY holds protected principles and distinguishes evidence from predictions. Raguel enforces policy. ADAM can stop work. Detailed amendment and cancellation rules remain open.
+
+D02 · Option D approved · 2026-12-26. Define 18 roles and activate only the team each task needs. Models may be shared. Temporary workers expire with their task. Uriel verifies outcomes independently. Version capability changes and require regression tests, approval and rollback before promotion.
+
+## A01–A10
 
 | Role | Responsibility | Initial design capability and boundary |
 | --- | --- | --- |
@@ -19,19 +25,31 @@ Agent names describe durable responsibility boundaries. A named role may invoke 
 | Cassiel | Time and scheduling | Durable queues, schedules, deadlines, retries, reminders and cancellation |
 | Raphael | Health and recovery | Diagnostics, telemetry, capacity, backup and restoration validation |
 
-## Extensions under architecture review
+## A11–A18
 
-These roles appear in the consolidated master design, but the final responsibility register is still being reviewed. They are not deployed services or additional permission grants.
-
-| Proposed role | Purpose |
+| Role | Purpose |
 | --- | --- |
 | Haniel | Consented perception and multimodal understanding |
 | Uriel | Independent evidence evaluation and verification |
 | Zadkiel | Privacy classification, redaction and minimized disclosure |
 | Sandalphon | Safe environment/device integrations and authorized sensing |
 | Barachiel | Creative and artifact workflows |
+| Remiel | Forecasting and simulation. Label scenarios and assumptions. |
+| Jeremiel | Retrospective evaluation. Propose changes for review. |
+| Ariel | Plan compute and model allocation within enforced limits. |
 
-The underlying privacy and independent verification capabilities are required in the architecture even if the final agent assignment changes. They can be provided as deterministic or separately evaluated shared services.
+## Proposed acceptance tests for D02
+
+1. LangGraph separates thread checkpoints from long-term memory. Crash after a write but before acknowledgement. Resume twice and verify one effect, no duplicate and no unapproved memory entry. If the outcome is uncertain, pause for reconciliation.
+https://docs.langchain.com/oss/python/langgraph/persistence
+
+2. OpenAI Agents SDK distinguishes checks on agent runs and tool calls. Revoke a parent grant while a child is offline. On reconnect, reject stale grants before any tool call. Fail closed when policy is unavailable. Record the task, worker, decision and policy version.
+https://openai.github.io/openai-agents-python/guardrails/
+
+3. CrewAI supports crew-wide request limits. Give sibling workers a shared budget for calls, memory, elapsed time and delegation depth. Force a retry loop and verify bounded termination. Compare peak memory and first-response latency for on-demand and persistent workers.
+https://docs.crewai.com/en/concepts/crews
+
+4. DIOS verification and learning. Give Uriel a plausible answer with a false citation. Require source inspection and block promotion on disagreement. Keep Remiel simulations separate from observations. Test rollback of a failed Jeremiel proposal.
 
 ## Shared services are not agents
 
