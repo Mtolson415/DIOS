@@ -19,6 +19,27 @@ The proposed architecture uses local Markdown and Obsidian-compatible linked not
 | Publishing | Prepare a deliberate export from selected evidence; review exact external content before release |
 | Recovery | Version records, source integrity, rollback, snapshots and tested backups |
 
+## D05 · Approved memory design
+
+D05 · Option D approved. Metatron maintains versioned claims with provenance. Obsidian is the human editing interface. Rebuild derived indexes from accepted versions. Preserve updates as history, invalidate errors, retract unsupported claims, honor forgetting, expire stale claims and hold unresolved conflicts for independent verification by Uriel.
+
+The seven memory types are working, episodic, semantic, procedural, prospective, autobiographical and metacognitive. Sopheriel preserves permitted history, Zadkiel manages retention, Jeremiel reviews learning, Remiel isolates simulations and Raguel enforces access.
+
+Acceptance test — correct one cited note, revoke it and restore a prior backup. Verify that no dependent result presents the obsolete claim as current or returns revoked content.
+
+### Approved capabilities · 2026-12-27
+
+- Bitemporal memory records when a claim applied and when DIOS learned it.
+- Confidence decay prompts review of aging claims.
+- Memory dependency graphs trace changes through embeddings, graphs, summaries, caches, digital twins, queued tasks and predictions. Block stale results until rebuilt or reviewed.
+- Selective forgetting removes claims and derivatives under retention policy.
+- Memory consolidation promotes recurring experiences only after review.
+- Counterfactual isolation separates simulations from factual recall.
+- Memory quarantine holds suspicious or conflicting claims for review.
+- Restore reconciliation reapplies revocations before restored data becomes searchable.
+- Memory inspection shows ADAM sources, revisions and reasons for a belief.
+- Identity separation distinguishes explicit statements from inferred preferences.
+
 ## Proposed capture workflow
 
 1. Save the unmodified input with source ID, capture time and provenance; keep original and derived content distinct.
