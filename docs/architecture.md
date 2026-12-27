@@ -141,6 +141,43 @@ Acceptance test — simulate a lost acknowledgement after an external write. Ver
 17. Emergency global suspension stops dispatch and revokes outstanding authority.
 18. Recovery integrity verification rejects corrupt or inconsistent checkpoints.
 
+## D11 · Creative work and 3D processing
+
+D11 · Option D approved · 2026-12-27. Barachiel owns editable production files and separate previews. Cassiel queues work and Ariel protects interactive inference. Remiel runs isolated physics experiments. Uriel verifies source editability, export fidelity and simulation evidence separately. These are design requirements, not deployed features.
+
+Preserve the brief, editable sources, intermediate files, seeds, model and tool versions, dependencies, rights, previews, exports and verification results. Prioritize governance, interaction, live edits, requested renders, background generation and experiments in that order.
+
+1. Text-to-image generation
+2. Reference-based image editing
+3. Image-to-3D reconstruction
+4. Text-to-3D generation
+5. Parametric CAD generation
+6. Procedural geometry
+7. Material and texture synthesis
+8. Photogrammetry
+9. Point-cloud processing
+10. Physics-based animation
+11. Character rigging and animation
+12. Environmental generation
+13. Video generation and editing
+14. Audio and original music production
+15. Multimodal artifact editing
+16. Interactive application generation
+17. Virtual reality preparation
+18. Augmented reality preparation
+19. Digital twin visualization
+20. 3D printing preparation
+21. Engineering drawing generation
+22. Automated rendering queues
+23. Asset dependency management
+24. Creative version control
+25. Asset provenance and licensing registry
+26. Spatial scene graphs
+27. Simulation-to-render integration
+28. Synthetic training data generation
+29. Editable source preservation
+30. Independent artifact validation
+
 ## Tradeoffs
 
 Local inference limits dependency on outside providers but competes for finite memory and power. Cloud offloading can increase available capability but creates cost, privacy and availability dependencies. A unified schema simplifies coordination, while over-centralization can turn the policy or queue service into a single point of failure. DIOS should make these tradeoffs testable and explicit before scale.
