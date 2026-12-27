@@ -33,6 +33,12 @@ Choose a model for a role using the actual checkpoint, format, quantization, lic
 
 A previously observed Vulkan path is viable; alternative accelerated backends require stability validation. No public throughput or context-length guarantee is established by the health endpoint.
 
+## D04 · Approved design requirements
+
+D04 · Option D approved. Require local-first inference and offline operation. Zadkiel classifies inputs and derivatives. Public data is eligible for approved providers, internal requires sanitization and approval, private defaults to local, restricted stays isolated locally, and sacred requires explicit human approval even locally. Raguel requires explicit disclosure approval or a narrow standing grant. Local failure never authorizes export.
+
+Ariel predicts demand and manages resident, warm, dynamic and cold models. Protect interactive work and memory reserves. Evict idle models first, checkpoint active tasks before unloading or defer. Track provider eligibility, quotas and cost. Preview and log disclosures. Recheck portable context before transfer. Test offline recovery, zero unauthorized egress and safe resumption under pressure.
+
 ## Resource and task scheduling (proposed)
 
 The router evaluates role, sensitivity, latency requirements, context size, runtime availability, resource limits and cost policy. Schedule small tasks to suitable local models, preserve foreground resources and defer heavy background work during constrained conditions. Cancel and checkpoint where safe, avoid double-loading a heavy resident unnecessarily, and record runtime selection and failure details.
