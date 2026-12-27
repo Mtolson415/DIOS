@@ -4,6 +4,53 @@ DIOS treats the human as the ultimate authority. The goal is not a model that su
 
 ![Governed request lifecycle](diagrams/request-lifecycle.svg)
 
+## A01 · Raguel design requirements
+
+A01 · Option D approved · 2026-12-27. Raguel reads LUMINARY and applies deterministic policy. Advisory intelligence may explain or propose changes. Independent controls enforce decisions at tool, service and OS boundaries. Compare OPA and Cedar against the same tests before selecting one primary engine.
+
+Inputs include authenticated ADAM instructions, MUNDO boundaries, agent identity, requested operation, data class, risk and budget. Return scoped decisions, reasons, expiry and policy version to Cassiel, gateways and action-capable services. Allow revocation, suspension, termination of unauthorized work and inspection of security metadata.
+
+Raguel cannot rewrite LUMINARY, expand its privileges, browse arbitrary private content, obtain unrestricted root access, permanently disable auditing or override the human stop. Enforcement changes require independent review and authorization.
+
+Acceptance tests — disconnect inference and networking. Confirm local policy and stop controls still work. Deny unauthorized actions, reject expired and revoked grants after restart, preserve audit evidence and require authorized recovery.
+
+### Operating states
+
+- Normal — apply standard policy
+- Restricted — reduce privileges
+- Isolated — suspend external communication
+- Quarantine — contain selected workloads
+- Preservation — protect evidence and recovery state
+- Emergency stop — suspend execution and revoke active grants
+- Recovery — restore verified components under authorization
+
+### Approved capabilities
+
+1. Deterministic policy enforcement
+2. Least-privilege authorization
+3. Capability-based access control
+4. Individual agent identities
+5. Temporary authorization grants
+6. Dynamic permission revocation
+7. Context-aware authorization
+8. Information classification enforcement
+9. Data disclosure controls
+10. Human approval workflows
+11. Hardware-backed authentication
+12. Emergency global suspension
+13. Tamper-evident audit records
+14. Policy version control
+15. Policy simulation before deployment
+16. Separation of duties
+17. Agent isolation and quarantine
+18. Resource budget enforcement
+19. Inherited permission restrictions
+20. Constitutional compliance testing
+21. Governance drift detection
+22. Offline policy enforcement
+23. Recovery and fail-safe operation
+24. Human-readable authorization explanations
+
 ## Trust model
 
 | Party / boundary | Trust assumption |
