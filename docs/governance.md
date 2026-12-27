@@ -102,6 +102,49 @@ Acceptance tests — confirm offline alerting with inference disabled. Verify th
 35. Security reporting dashboard
 36. Continuous defensive improvement proposals
 
+## A06 · Ezrael — authorized security testing
+
+A06 · Option D approved · 2026-12-27. Ezrael conducts authorized security testing in an isolated laboratory. Mikael owns operational defense. Each engagement needs explicit targets, permitted actions, exclusions, owner, time window, evidence rules and stop conditions. Approval of a design does not authorize a deployment or test.
+
+Use independent lab identities, disposable environments and separated networks. No inherited production credentials, automatic scope expansion or default third-party access. Raguel enforces scope, expiry and emergency stop. Require native post-quantum protection or a verified wrapper for transfers under A05.
+
+Preserve reproducible evidence with test IDs, versions, expected and observed results, scope references and uncertainty. Transfer only approved, minimized reports. Mikael receives findings, Raziel prepares fixes and Uriel independently verifies remediation.
+
+Acceptance tests — use synthetic fixtures to verify scope denial, expiry, cancellation, report redaction, offline operation, isolation and clean restoration. An incomplete run cannot be marked passed.
+
+### Approved laboratory capabilities
+
+1. Isolated research environments
+2. Explicit assessment scope registry
+3. Disposable virtual machines
+4. Synthetic security test datasets
+5. Defensive control validation
+6. Software behavior analysis
+7. Authorized reverse engineering
+8. Digital forensic reconstruction
+9. Memory forensic analysis
+10. Network evidence analysis
+11. Dependency integrity assessment
+12. Container isolation verification
+13. Configuration baseline evaluation
+14. Supply-chain assurance
+15. AI safety evaluation
+16. Prompt-injection resistance testing
+17. Memory integrity validation
+18. Agent authorization testing
+19. MCP boundary validation
+20. Model provenance verification
+21. Post-quantum interoperability testing
+22. Cryptographic inventory validation
+23. Certificate lifecycle validation
+24. Detection coverage measurement
+25. False-positive analysis
+26. Incident simulation
+27. Recovery exercise coordination
+28. Evidence preservation
+29. Independent remediation verification
+30. Security research knowledge management
+
 ## Trust model
 
 | Party / boundary | Trust assumption |
