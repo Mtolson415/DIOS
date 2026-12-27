@@ -34,6 +34,8 @@ The first deployment is deliberately small: a local web interface and inference 
 
 D03 · Olamot is the distributed runtime formerly called GuardianAngel. Raguel governs it under LUMINARY within MUNDO. Foreground, continuous and background describe scheduling. Each worker must check authorization before action and honor cancellation across restarts. Distribution grants no additional authority.
 
+D03 · Option D approved. DIOS draws on Kabbalah and the Sefirot. Olamot spans Atzilut (אצילות, intent), Beriah (בריאה, creation), Yetzirah (יצירה, planning) and Asiyah (עשייה, action). Neshamah names the three runtimes collectively. Nefesh (נֶפֶשׁ) handles foreground interaction and immediate action. Ruach (רוּחַ) handles continuous authorized awareness. Neshamah (נְשָׁמָה) handles background learning, integration and asynchronous work. Reflection is the fourth processing mode and runs on background Neshamah. Four worlds × four modes give 16 logical combinations across three runtimes.
+
 Acceptance test for the design: disconnect a worker, revoke its task, then reconnect. Verify it cannot write or replay the cancelled action.
 
 | Plane | Example activity | Scheduling intention |
