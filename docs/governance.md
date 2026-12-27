@@ -84,6 +84,43 @@ Acceptance tests — verify offline operation, indicators, session expiry, reten
 23. Spoofing resistance against recordings and displayed instructions
 24. Embodiment framework
 
+## D09 · Engineering and independent verification
+
+D09 · Option D approved · 2026-12-27. Jophiel interprets requirements. Uriel defines independent acceptance criteria before Raziel implements in an isolated workspace. Mikael reviews defensive security, Ezrael stays within separately authorized research, and Remiel simulates consequences. Uriel verifies the exact candidate. Raguel enforces promotion policy. Raphael monitors and rolls back. Jeremiel reviews outcomes, Sopheriel preserves evidence, Metatron links knowledge and Ariel allocates resources.
+
+Enforce creation, verification, authorization and recovery independently, even when models are shared. A change cannot approve itself. Invalidate approval when the reviewed artifact changes. Test both controls with a modified candidate and retain rejected evidence.
+
+E0 allows analysis. E1 allows scoped documentation and isolated experiments. E2 allows verified reversible improvements under standing authorization. E3 requires explicit deployment approval or a narrow release policy. E4 requires fresh ADAM approval for identity, permission and security architecture changes. E5 requires protected constitutional review for LUMINARY, sovereignty and governance.
+
+Apply the same controls to improvements in prompts, models, skills, tools, memory, architecture and scheduling. Governance changes are proposals for human review only. Protect evaluation criteria, rollback and human control.
+
+### Approved engineering capabilities
+
+1. Independent acceptance criteria
+2. Disposable development environments
+3. Reproducible builds
+4. Artifact provenance
+5. Automated regression testing
+6. Property-based testing
+7. Mutation testing
+8. Performance benchmarking
+9. Dependency and supply-chain monitoring
+10. Software bill of materials
+11. Infrastructure as code
+12. Shadow deployment
+13. Canary deployment
+14. Automated rollback
+15. Architecture decision records
+16. Technical debt registry
+17. Independent model review
+18. Protected verification datasets
+19. Behavioral drift detection
+20. Resource regression detection
+21. Change impact analysis
+22. Engineering knowledge graph
+23. Release evidence packages
+24. Continuous improvement proposals
+
 ## Release and failure behavior
 
 - No silent escalation to administrative tools, a larger permission scope, or a cloud provider.
