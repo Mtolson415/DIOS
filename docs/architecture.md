@@ -63,6 +63,31 @@ This sequence is an architecture contract, not a working integrated DIOS run.
 
 ## Deployment model
 
+### D07 · Z13 independence and expansion
+
+D07 · Option D approved · 2026-12-27. The Z13 is the sole DIOS compute node for now. Keep governance, identity, coordination, offline inference, local knowledge, recovery and baseline angel functions independent of future nodes. Defer cluster services, distributed databases and additional machines.
+
+Design now for hardware abstraction, a single-node registry, capability discovery, resource telemetry, portable workloads, model and storage abstraction, service contracts, scheduling, stable node identities, data locality policies and repeatable benchmarks.
+
+Review expansion when sustained memory use exceeds 85%, free storage drops below 20%, or repeated latency, model switching, backlog, concurrency, model capacity or availability problems justify it. Calibrate these initial triggers against measured workloads. Test offline operation and recovery before adding a node.
+
+The following are approved design goals. Implement multi-node features when expansion is authorized.
+
+- Compute elasticity
+- Disconnected operation
+- Workload migration
+- Node trust classifications
+- Hardware digital twin
+- Predictive capacity planning
+- Energy-aware scheduling
+- Heterogeneous compute support
+- Hardware retirement and access revocation
+- Infrastructure simulation using recorded workloads
+- Disaster recovery portability
+- Dynamic role placement
+
+### Deployment stages
+
 ![Deployment topology](diagrams/deployment-topology.svg)
 
 **Baseline:** a Linux workstation hosts the interaction and local inference services. Rootless containers are the intended substrate for isolated service deployment. Local knowledge remains independent of the web interface so it can be read and maintained offline.
