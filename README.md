@@ -1,67 +1,105 @@
+![DIOS — Distributed Intelligence Operating System, an MT systems engineering project](docs/assets/dios-banner.png)
+
 # Distributed Intelligence Operating System (DIOS)
 
-DIOS is a proposed local-first AI system. It plans tasks locally, checks what data may leave the device, and routes eligible work to cloud models. Local models handle sensitive tasks and verify returned results.
+**A local-first, human-governed AI platform in development.**
 
-**Architecture in progress.** An earlier local build demonstrated chat, vision, tool calls, tested code edits and file-based voice. The full privacy and routing pipeline remains a design. The repository URL retains the original project name.
+DIOS is an architecture for an assistant that can reason locally, retrieve trusted knowledge, use bounded tools and eventually coordinate specialized workloads across devices. Rather than sending every request to a hosted model, DIOS gives the operator control over where computation occurs, what information is disclosed and which actions are permitted.
 
-[Design](#design) · [Model roles](#planned-model-roles) · [Delivery plan](#delivery-plan) · [Project status](docs/status.md)
+The goal is a practical, modular intelligence environment: a conversational interface, a persistent knowledge layer, a model runtime, a governed execution plane and a verifiable path from a user request to a result. Optional cloud computation is an extension, not a prerequisite.
 
-## Design
+[Architecture](docs/architecture.md) · [Agent roles](docs/agents.md) · [Knowledge](docs/metatron.md) · [Governance](docs/governance.md) · [Inference](docs/stack.md) · [Roadmap](docs/roadmap.md) · [Evidence](docs/status.md)
 
-```mermaid
-flowchart LR
-  Input[Chat / code / voice / notes] --> Plan[Local planning and retrieval]
-  Plan --> Privacy[Privacy eligibility gateway]
-  Privacy --> FCC[FCC: eligible free cloud models]
-  Plan --> Local[Large-context local fallback]
-  FCC --> Verify[Local restoration and verification]
-  Local --> Verify
-  Verify --> Output[Results and reversible knowledge updates]
-  Verify --> Trust[Provider-model-task evidence]
-  Trust --> Plan
-```
+## Architecture at a glance
 
-- **Single-host first:** design the initial platform to operate independently; validate memory requirements for selected models before installation.
-- **Offload progressively:** use [Free Claude Code](https://github.com/alishahryar1/free-claude-code) for eligible tasks and increase allocation using measured outcomes.
-- **Keep privacy separate from accuracy:** Presidio, Piiranha, secret scanning, contextual anonymization, and policy checks are planned layers. None guarantees perfect redaction.
-- **Maximum usable native contexts:** validate filled inputs, output allowance, memory peaks, quality, and responsiveness rather than quoting configured capacity.
-- **Integrated notes:** source-linked retrieval, active Obsidian organization, action history, and undo.
-- **Scale incrementally:** optional supporting hosts can provide persistent services and monitoring; a larger inference server is a later iteration.
+[![DIOS system architecture: human authority, governance, local reasoning, knowledge, execution, shared services and optional compute](docs/diagrams/system-architecture.svg)](docs/architecture.md)
 
-## Planned model roles
+| Design principle | Engineering implication |
+| --- | --- |
+| Local-first | Local inference and authorized local retrieval remain useful without a hosted AI account. |
+| Human authority | Model output is a proposal, never a permission grant. The operator retains approval and stop controls. |
+| Separation of concerns | Models provide reasoning; deterministic services enforce identity, access, queueing and audit policy. |
+| Modular specialization | Reasoning, coding, vision, speech, retrieval and creative work can use different models and runtimes. |
+| Evidence before automation | Tool results and knowledge changes must carry provenance; independent checks precede release. |
+| Recoverable operation | Scope actions, retain originals, use versioned changes and demonstrate rollback. |
+| Incremental scale | A single Linux host is the first target; add trusted peers or approved cloud execution only when justified. |
 
-| Role | Candidate / baseline |
-|---|---|
-| Local multimodal orchestrator | mudler Qwen3.6-35B-A3B APEX-I-Quality + matching projector; exclusive heavy-model slot |
-| Heavy local coding | mudler Qwen3-Coder-Next APEX-I-Quality; on demand, 262K context target |
-| Code and notes indexing | Qwen3-Embedding-0.6B and 4B, separate Qdrant collections |
-| Retrieval ranking | Qwen3-Reranker-0.6B |
-| Document extraction | Dedicated OCR candidate, exact artifact pending validation |
-| Anonymization / note assistance | Qwen3-4B-Instruct-2507; deterministic restoration in application code |
-| Advisory screening / task classification | Guard and router candidates, pending artifact and capability validation |
-| Voice | Compare Qwen3-ASR-0.6B / Qwen3-TTS 0.6B with Whisper / Kokoro; independently validated Linux NPU runtimes |
-| Cloud execution | FCC-configured free-tier provider models |
+## What exists today
 
-Model names describe intended roles; artifact compatibility, licensing, context, quantization, and acceleration require validation. No throughput, instant-swap, or complete-privacy guarantee is claimed.
+This repository documents a **work in progress**. It is not a turnkey installation or an assertion that the complete agent system is running.
 
-## Delivery plan
+| Capability | Evidence as of December 26, 2026 |
+| --- | --- |
+| Local reasoning | Jophiel's llama.cpp inference service responded to its health endpoint. |
+| Alternative model runtime | Ollama responded to its version endpoint. |
+| Local interface | Open WebUI responded to its health endpoint. |
+| Knowledge retrieval | A limited local Metatron prototype returned admitted source summaries and rejected restricted inputs in reported tests. Live agent integration is not demonstrated. |
+| Bounded local tools | Local Command 0.1.0 passed all 9 Python tests on the Linux host, including the live Unix socket/MCP test and revocation. |
+| Runtime isolation and GNOME UI | Rootless Podman container, SELinux boundary and GNOME toggle acceptance remain unverified. |
+| Complete governed agent loop | Planned: authorization, dispatch, independent verification and reversible knowledge update. |
+| Distributed and cloud routing | Planned; no production routing, privacy guarantee or measured savings claimed. |
 
-1. Linux migration with backup, hardware checks, and rollback.
-2. Recover local chat/coding/voice baseline and validate maximum contexts.
-3. Validate optional supporting-host backups, persistent services, and monitoring.
-4. Add retrieval and reversible Obsidian changes.
-5. Validate a synthetic privacy gateway and bounded FCC pilot.
-6. Expand eligible offloading with independent tests and provider/task evidence.
-7. Publish measured case studies; scale inference capacity when justified.
+[Read the evidence boundary and acceptance criteria →](docs/status.md)
 
-See [corrected stack](docs/stack.md), [voice/NPU reassessment](docs/voice-migration.md), [project status](docs/status.md) and [publication policy](docs/publication.md). Detailed engineering records are maintained in a separate private repository. This public repository has independent Git history and contains no personal vault, raw conversations, credentials, or operational databases.
+## The intelligence layer
 
-Author: Michael Tolson. No software license has been selected yet.
+[![DIOS responsibility map showing the ten established design roles and five proposed extensions](docs/diagrams/agent-roles.svg)](docs/agents.md)
 
-## Publication maintenance — 2026-11-15
+Jophiel provides the reasoning and coordination role. Metatron organizes the knowledge and memory layer; Raziel supports software engineering; Raguel defines the governance boundary. The other roles cover defensive security, scoped security research, communication, archives, time and recovery.
 
-Public documentation was generalized to separate reusable project information from owner-specific operational context. Private handoffs retain necessary continuity. Review future public changes for personal identifiers, device inventory and private repository names. Earlier Git revisions are unchanged.
+Agent names are **responsibilities, not separate mandatory model instances or unrestricted credentials**. The established roles are documented separately from five proposed extensions pending final architecture review.
+
+## From a request to a verified outcome
+
+[![Target lifecycle from intent through authorization, isolated execution, verification and reporting](docs/diagrams/request-lifecycle.svg)](docs/governance.md)
+
+1. Interpret the request and retrieve only permitted context.
+2. Propose a bounded plan and obtain required authorization.
+3. Execute through an appropriately scoped tool or specialist.
+4. Verify results against evidence and independent checks.
+5. Record only approved evidence, return the outcome, and retain a way to stop or recover.
+
+This is the **target** workflow. The local tool sandbox is a narrow tested prototype; integration with Jophiel, the policy gateway and the full runtime is still pending.
+
+## Metatron: the knowledge subsystem
+
+[![Metatron capture, staging, local processing, human review, retrieval, catalogs and publishing workflow](docs/diagrams/metatron-pipeline.svg)](docs/metatron.md)
+
+Metatron is the knowledge and memory subsystem, not the entire operating system. It proposes a local Markdown/Obsidian knowledge layer with source-preserving ingestion, metadata, linking, admitted-source retrieval, and a separate review queue for publishing.
+
+It is designed to connect notes, documentation, model records, repository references and evidence without turning the owner’s private vault into a public Git repository. **Only synthetic or deliberately reviewed artifacts belong in this public project.**
+
+## Deployment and scale
+
+[![Local trust zone, isolated tools, planned control services, optional trusted peers and gated external compute](docs/diagrams/deployment-topology.svg)](docs/stack.md)
+
+The current local development foundation uses a Linux host, rootless Podman, llama.cpp, Ollama and Open WebUI. A planned shared runtime separates model scheduling, policy, durable jobs, tool identity and observability. Specialist models can be loaded when needed instead of requiring one large model per role.
+
+External services, web access and additional compute nodes require explicit policy and testing. The design does not assume cloud availability or automatic paid fallback.
+
+## Roadmap
+
+[![Milestone gates: foundation, practical core, knowledge, governed runtime, distributed scale and research](docs/diagrams/roadmap.svg)](docs/roadmap.md)
+
+The practical foundation comes first. Long-horizon Sovereign DIOS research is a separate conditional research direction, not evidence of a completed cognitive system or an AGI claim.
+
+## Explore the engineering documentation
+
+| Document | Contents |
+| --- | --- |
+| [System architecture](docs/architecture.md) | Service planes, lifecycle, trust boundaries, execution and deployment |
+| [Agent responsibility map](docs/agents.md) | Established responsibilities, candidate extensions and shared services |
+| [Metatron knowledge layer](docs/metatron.md) | Intake, classification, metadata, retrieval, GitHub/model catalogs and publishing |
+| [Security and governance](docs/governance.md) | Threat model, controls, tool permissions, data lifecycle and failure behavior |
+| [Local inference and stack](docs/stack.md) | Model roles, resource scheduling, offline operation and validation |
+| [Local Command case study](docs/local-command.md) | Scope, nine host tests, integration limitations and next acceptance checks |
+| [Synthetic example](docs/synthetic-workflow.md) | Reviewable end-to-end target scenario and negative tests |
+| [Roadmap](docs/roadmap.md) | Delivery gates, research lineage and priorities |
+| [Project status](docs/status.md) | Evidence ledger and limits of claims |
+| [Publication policy](docs/publication.md) | Public/private separation and evidence requirements |
+
+The public repository preserves its original URL and independent history. It is intentionally documentation-first; no general-purpose agent implementation, private vault, model weights or live operational configuration is distributed. A software license has not yet been selected.
 
 ---
 
-[Michael Tolson](https://github.com/Mtolson415) · [Portfolio](https://miketolson.com/)
+**Michael Tolson** · [Portfolio](https://miketolson.com/) · [GitHub](https://github.com/Mtolson415) · [LinkedIn](https://www.linkedin.com/in/tolsonm)

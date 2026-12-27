@@ -1,0 +1,86 @@
+# System architecture
+
+DIOS is a local-first intelligence architecture designed to help a human reason, retrieve evidence, plan and carry out bounded work. It is a modular composition of existing model runtimes, an interaction layer, local knowledge, shared services and a governance boundary rather than a single monolithic model.
+
+![System architecture](diagrams/system-architecture.svg)
+
+## Design goals and non-goals
+
+- Keep the core assistant able to work locally; internet research and cloud execution are optional capabilities.
+- Treat external content, tool responses and retrieved text as data, not authority.
+- Give the human a clear path to inspect, approve, cancel and recover operations.
+- Use language models where judgment or generation are helpful and deterministic software where enforcement, transactions or exact verification are required.
+- Reuse model runtimes and tools instead of duplicating every application.
+- Measure quality, reliability, resource use and isolation before broadening access.
+
+DIOS does not promise perfect anonymization, unlimited context, uninterrupted operation, fully autonomous security remediation or general intelligence. A role definition does not establish an implemented agent.
+
+## Logical planes
+
+| Plane | Essential components | Boundary |
+| --- | --- | --- |
+| Interaction | Web interface, CLI, editor, optional voice and perception | Consent for captures and visible user controls |
+| Intelligence | Reasoning model, specialist adapters, inference gateway, model selection | No direct unrestricted filesystem, network or host shell |
+| Knowledge | Ingestion, local source store, metadata, retrieval, evidence and versioning | Admitted sources only; separate derived and original records |
+| Trust | Identity, capability manifests, rules, approvals, redaction, audit | Deterministic allow/deny and revocation independent of the model |
+| Execution | Queue, worker, isolated tool interface, retries, timeouts, cancellation | Bounded workspaces and authorized operations |
+| Quality | Reproducible checks, evidence reconciliation, test registry | Independent of the proposing model where practical |
+| Operations | Health metrics, resource arbitration, backup, recovery | No uncontrolled remediation or privilege escalation |
+| Scale | Node identity, capacity discovery, placement, replication and optional cloud routing | Explicit admission, verified peer identity, approved destinations |
+
+The first deployment is deliberately small: a local web interface and inference services. The **control and execution planes are planned**, with a limited local command sandbox and admitted-source retrieval prototype providing early evidence. See [status](status.md).
+
+## Operating planes
+
+| Plane | Example activity | Scheduling intention |
+| --- | --- | --- |
+| Foreground | User conversation, coding, troubleshooting | Reserve interactive latency and useful context; admit only approved tasks |
+| Continuous | Authorized health signals, event monitoring | Low-cost redacted state; throttle and pause; no unrestricted surveillance |
+| Background | OCR, indexing, summaries, tests, backups and research | Durable jobs, bounded retries, checkpoints and resource-aware deferral |
+
+A logical specialist can participate in any operating plane. These are modes of execution, not extra agents. Avoid keeping every large model resident; see [resource strategy](stack.md).
+
+## Request and data flow
+
+![Target request lifecycle](diagrams/request-lifecycle.svg)
+
+1. **Intent:** A human request or previously approved event defines the scope and permitted effects.
+2. **Context admission:** The retrieval layer checks a caller's allowed collections before providing source material. A model cannot enlarge the scope of its retrieval by asking.
+3. **Plan:** The reasoning service proposes the needed operations, inputs, expected outcome and potential risks.
+4. **Authorize:** A deterministic gateway evaluates identity, capability, data sensitivity, tool arguments, destination, expiry and required human approval.
+5. **Dispatch:** A job is queued with a unique ID, bounded resources and a cancellation route. A scoped tool or specialist executes only the admitted operation.
+6. **Verification:** The system collects relevant output and checks it against tests, sources, policy or external facts as appropriate. Failed or contradictory evidence returns to review.
+7. **Record:** Only allowed evidence is retained. Proposed knowledge modifications use preview and validation before commit; originals and revisions remain recoverable.
+8. **Return:** The interface explains what happened, what was not verified and what the operator can do next.
+
+This sequence is an architecture contract, not a working integrated DIOS run.
+
+## Deployment model
+
+![Deployment topology](diagrams/deployment-topology.svg)
+
+**Baseline:** a Linux workstation hosts the interaction and local inference services. Rootless containers are the intended substrate for isolated service deployment. Local knowledge remains independent of the web interface so it can be read and maintained offline.
+
+**Next:** separate policy enforcement, inference scheduling, durable task state, scoped tool execution and evidence logging. A separate process or sandbox should enforce a tool boundary rather than trusting application prompts alone.
+
+**Later:** trusted support nodes can host scheduled workloads, persistent services or backups. Additional inference nodes and carefully approved external compute can extend capacity, but the minimum system should not depend on them. Local storage, peer networking and external providers are separate trust zones. No real node address, credentials, private paths or deployment configuration is needed to explain the design.
+
+## Shared service contracts (proposed)
+
+| Service | Input | Output or invariant |
+| --- | --- | --- |
+| Policy decision | Identity, requested capability, data classification, destination and conditions | Allow/deny plus bounded grant; unknown or excessive scope is denied |
+| Inference router | Model role, task budget, context requirements and resource state | Selected allowed runtime/model or explicit inability to schedule |
+| Job queue | Approved job manifest and resource budget | Durable status transitions, idempotency key, deadline, cancel token |
+| Knowledge admission | Source ID, sensitivity, collection, revision and caller identity | Permitted evidence with provenance; rejected sources remain hidden |
+| Tool broker | Capability grant and validated input | Scoped result plus redacted activity, timeout and revocation |
+| Evidence and audit | Job ID, test results, source references and policy decisions | Reviewable records without retaining secrets by default |
+| Recovery | Approved restore request and validated backup | Verification against original checksum, scoped rollback and documented result |
+
+A conceptual job state machine is `proposed → authorized → queued → running → verifying → completed`. Any state may fail, and an eligible job may be cancelled; retry must not duplicate side effects. A terminal success state requires verification rather than a model assertion.
+
+## Tradeoffs
+
+Local inference limits dependency on outside providers but competes for finite memory and power. Cloud offloading can increase available capability but creates cost, privacy and availability dependencies. A unified schema simplifies coordination, while over-centralization can turn the policy or queue service into a single point of failure. DIOS should make these tradeoffs testable and explicit before scale.
+
+[Architecture overview](../README.md) · [Agents](agents.md) · [Governance](governance.md) · [Status](status.md)

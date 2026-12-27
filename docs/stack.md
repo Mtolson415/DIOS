@@ -1,24 +1,48 @@
-# Corrected release-candidate stack
+# Local inference and implementation stack
 
-Architecture selected for implementation planning, November 10, 2026. No deployment or benchmark result is claimed.
+The stack is modular: the model service answers an inference request; orchestration, policy, retrieval, tool execution and verification are separate responsibilities. Model names refer to candidates or the observed local baseline, not endorsements or a redistribution license.
 
-| Tier | Selected roles / candidates |
-|---|---|
-| Heavy, exclusive | llama-swap with Qwen3.6-35B-A3B APEX-I-Quality + matching projector, or Qwen3-Coder-Next APEX-I-Quality; target 262K native context after validation |
-| Knowledge | Qwen3 embeddings 0.6B for code and 4B for notes, separate Qdrant collections; 0.6B reranker; OCR candidate; Qwen3-4B-Instruct-2507 for anonymization, compression and note assistance |
-| Privacy/routing | Presidio, detect-secrets, Piiranha; supplementary guard and classifier; deterministic gateway, reversible mappings, SQLite provider-model-task ledger and independent tests |
-| Utilities | Qwen ASR/TTS candidates versus Whisper/Kokoro, supported NPU runtime independently selected; on-demand image-generation candidate |
-| Cloud | FCC behind the privacy gateway; verified free NVIDIA NIM/Groq/OpenRouter options subject to account quotas; bounded retries and local fallback |
+![Deployment topology](diagrams/deployment-topology.svg)
 
-## Corrections carried into the design
+## Current foundation and intended components
 
-- All service memory, cache, cold/warm speed and shared-bandwidth assumptions require device measurements. Support models stay warm only when capacity permits. File-cache warming does not guarantee instant swaps.
-- Preserve maximum-context goals while scheduling competing work and measuring responsiveness.
-- No implementation-specific NPU artifact or backend is selected. Model names do not establish compatible formats or execution hardware.
-- TTS remains a separate selection; do not silently omit it when selecting dictation.
-- Piiranha needs overlapping chunks for its documented input limit and review of its noncommercial/no-derivatives license before redistribution or commercial use. See its [model card](https://huggingface.co/iiiorg/piiranha-v1-detect-personal-information).
-- DeepInfra has [paid pricing](https://deepinfra.com/pricing); it is outside the automatic free-only pool without applicable verified credits and explicit spend policy.
-- Guard models supplement detection and policy. Complete-request coverage, execution isolation, deterministic restoration, and independent tests remain mandatory design elements.
-- Configure actual endpoint addresses, model IDs, queues, cancellation and recovery; no promise of uninterrupted completion during every outage.
+| Capability | Baseline or candidate | Status |
+| --- | --- | --- |
+| General reasoning | Jophiel / GPT-OSS-class reasoning via llama.cpp and Vulkan | Local service health observed; exact model benchmarks require repeatable evidence |
+| Model runtime | Ollama | Service version endpoint observed |
+| Interaction | Open WebUI | Service health observed |
+| Engineering | Qwen coding-family candidates; VS Code / OpenCode-compatible workflow | Selected direction; no integrated Jophiel-to-editor claim |
+| Knowledge | Local Markdown/Obsidian, admitted-source retrieval; later embedding/reranking and hybrid search | Limited retrieval prototype; semantic retrieval planned |
+| Isolated tools | Local Command stdio MCP bridge; evaluation of Open Terminal for richer scoped execution | Nine host tests passed; container and UI acceptance pending |
+| Web research | SearXNG and a controlled browser with explicit network policy | Candidate, not integrated |
+| Multimodal perception | Specialist vision-language models | Candidate, not integrated |
+| Voice | Compare Whisper / alternative ASR and local TTS runtimes | Earlier file-based baseline; current Linux end-to-end acceptance pending |
+| Creative media | ComfyUI and compatible specialist models | Candidate, not integrated |
+| Workflow scheduling | Durable queue, approved hooks/webhooks, n8n or compatible local workflow adapter | Planned |
+| External apps | MCP capability adapters behind a policy gateway | Planned |
+| Operations | Rootless Podman, service health, dependency checks, backup and rollback | Local container foundation observed; full policy/runtime integration planned |
 
-Heavy artifacts: [daily model](https://huggingface.co/mudler/Qwen3.6-35B-A3B-APEX-GGUF) and [coding model](https://huggingface.co/mudler/Qwen3-Coder-Next-APEX-GGUF). Exact revisions and byte sizes are recorded in private engineering notes. No model files are redistributed here.
+## Model selection
+
+Choose a model for a role using the actual checkpoint, format, quantization, license, supported backend, context budget, memory demand, reliability and task quality. The system should not assume a model supports vision, tools or a native context length just because the family name suggests it.
+
+- A resident reasoning model can own the foreground session while smaller specialist models handle high-volume classification, embeddings or autocomplete.
+- Heavy code, vision, reranking, speech and creative models are on-demand or allocated to supporting nodes after validation. A named role does not require its own resident large model.
+- Local model assets have a catalog entry with provenance, version, license and checksums. Keep infrequently used assets offline; load or promote frequently used models based on measured demand.
+- Benchmark prompt processing and generation separately; test filled input windows, output allowance, context retention and failure behavior. Measure memory peak, thermal behavior, speed and concurrent workload impact.
+
+A previously observed Vulkan path is viable; alternative accelerated backends require stability validation. No public throughput or context-length guarantee is established by the health endpoint.
+
+## Resource and task scheduling (proposed)
+
+The router evaluates role, sensitivity, latency requirements, context size, runtime availability, resource limits and cost policy. Schedule small tasks to suitable local models, preserve foreground resources and defer heavy background work during constrained conditions. Cancel and checkpoint where safe, avoid double-loading a heavy resident unnecessarily, and record runtime selection and failure details.
+
+## Optional cloud execution
+
+Cloud is disabled for a request unless policy permits it. Eligibility requires a reviewed provider, explicit data class and destination, minimized inputs, known cost policy, bounded retries and verified returned output. A model's confidence does not authorize disclosure. No automatic paid-provider fallback.
+
+## Historical architecture
+
+The November 2026 plan emphasized a Qwen-heavy exclusive slot, local embeddings and reranking, anonymization/guard models, and a privacy gateway for eligible free-tier cloud routing. These remain candidate design ideas, not current deployed commitments. [Historical stack](history/2026-11-stack.md) and [voice migration research](voice-migration.md) are retained for traceability.
+
+[Architecture](architecture.md) · [Governance](governance.md) · [Evidence](status.md)
