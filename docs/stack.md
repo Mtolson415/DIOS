@@ -39,6 +39,17 @@ D04 · Option D approved. Require local-first inference and offline operation. Z
 
 Ariel predicts demand and manages resident, warm, dynamic and cold models. Protect interactive work and memory reserves. Evict idle models first, checkpoint active tasks before unloading or defer. Track provider eligibility, quotas and cost. Preview and log disclosures. Recheck portable context before transfer. Test offline recovery, zero unauthorized egress and safe resumption under pressure.
 
+### Approved capabilities · 2026-12-27
+
+- Airplane mode blocks external traffic and preserves offline work.
+- Disclosure preview shows the exact outbound payload and destination.
+- Provider registry tracks capabilities, eligibility, retention and cost.
+- Token economy tracks quota, availability and spend.
+- Predictive loading anticipates model demand within memory reserves.
+- Graceful degradation switches to smaller eligible local models or defers work.
+- Disclosure ledger records authorized transfers without duplicating sensitive payloads.
+- Context portability preserves task state across model changes and rechecks disclosure grants.
+
 ## Resource and task scheduling (proposed)
 
 The router evaluates role, sensitivity, latency requirements, context size, runtime availability, resource limits and cost policy. Schedule small tasks to suitable local models, preserve foreground resources and defer heavy background work during constrained conditions. Cancel and checkpoint where safe, avoid double-loading a heavy resident unnecessarily, and record runtime selection and failure details.
