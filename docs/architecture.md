@@ -32,6 +32,10 @@ The first deployment is deliberately small: a local web interface and inference 
 
 ## Operating planes
 
+D03 · Olamot is the distributed runtime formerly called GuardianAngel. Raguel governs it under LUMINARY within MUNDO. Foreground, continuous and background describe scheduling. Each worker must check authorization before action and honor cancellation across restarts. Distribution grants no additional authority.
+
+Acceptance test for the design: disconnect a worker, revoke its task, then reconnect. Verify it cannot write or replay the cancelled action.
+
 | Plane | Example activity | Scheduling intention |
 | --- | --- | --- |
 | Foreground | User conversation, coding, troubleshooting | Reserve interactive latency and useful context; admit only approved tasks |
