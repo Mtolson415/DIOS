@@ -55,6 +55,49 @@ https://docs.crewai.com/en/concepts/crews
 
 Model inventory, resource allocation, identity, policy enforcement, events, task state, storage, secrets, scheduling, audits, tests, health metrics and backup are infrastructural responsibilities. These should not be implemented as unconstrained language-model prompts. A specialist proposes operations; enforcement happens at the boundary.
 
+## A03 · Raziel design requirements
+
+A03 · Option D approved · 2026-12-27. Raziel coordinates temporary engineering specialists from requirements and architecture through development, tests, release preparation and maintenance. Use Jophiel’s selectable local model policy. No mandatory checkpoint.
+
+Inputs include the Jophiel plan, approved repositories, engineering documentation and scoped tools. Permit scoped code edits, isolated environments, sandboxed tests, local branches and commits. Govern dependency requests and GitHub publication by policy. Production infrastructure requires explicit authorization.
+
+Separate project code, credentials, private context and intellectual property. Exclude unrelated repositories and unrestricted administrator access. Raziel cannot approve its own releases or change governance independently. Uriel independently verifies the candidate, Mikael reviews security and Raguel controls promotion. Metatron retains permitted engineering knowledge.
+
+Maintain a catalog of reusable components with provenance, license, version, compatibility and independent verification evidence. Require explicit clearance before reuse across projects. Test with two isolated projects. Confirm a verified component can be reused while private data, credentials and unapproved code remain inaccessible.
+
+### Approved engineering capabilities
+
+1. Model-independent coding intelligence
+2. Repository-wide semantic understanding
+3. Code knowledge graphs
+4. Abstract syntax tree analysis
+5. Dependency mapping
+6. Automated project scaffolding
+7. Dynamic engineering teams
+8. Parallel development worktrees
+9. Test-driven development
+10. Automated debugging
+11. Continuous refactoring
+12. Technical debt management
+13. Infrastructure as code
+14. Database migration management
+15. API design and validation
+16. Cross-platform compatibility testing
+17. Automated documentation
+18. Performance profiling
+19. Resource optimization
+20. Dependency vulnerability remediation
+21. Software license compliance
+22. Reproducible build environments
+23. Offline development documentation
+24. Reusable component libraries
+25. Engineering pattern recognition
+26. Historical solution retrieval
+27. Architecture comparison
+28. Automated rollback preparation
+29. Governed self-improvement proposals
+30. Independent verification integration
+
 ## Illustrative cooperation
 
 - **Knowledge:** Jophiel requests admitted evidence from Metatron; Sopheriel preserves the permitted source; the human reviews a proposed knowledge update where required.
