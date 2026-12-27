@@ -22,6 +22,57 @@ The stack is modular: the model service answers an inference request; orchestrat
 | External apps | MCP capability adapters behind a policy gateway | Planned |
 | Operations | Rootless Podman, service health, dependency checks, backup and rollback | Local container foundation observed; full policy/runtime integration planned |
 
+## A02 · Jophiel design requirements
+
+A02 · Option D approved · 2026-12-27. Jophiel is a model-independent offline conversational assistant and reasoning coordinator. ADAM can select, pin and replace models globally, per conversation or per task. Prioritize local open-weight models, including models described as unrestricted or uncensored. Treat those labels as claims to evaluate. GPT-OSS-120B is one candidate. No checkpoint is mandatory.
+
+Provide a visible model selector with automatic and manual modes. Show active checkpoint, backend, context budget, supported tools, memory estimate and local or remote status. Honor manual pins. If a model is unavailable, explain why and offer compatible alternatives. Never silently substitute a cloud model or widen disclosure.
+
+Keep identity, authorized history, task state and source references outside the model. At a safe boundary checkpoint work, verify memory and tool compatibility with Ariel, recheck Raguel grants and rebuild only permitted context. Warn before truncation or loss of features. On failure preserve the conversation and offer rollback. Never replay a completed action.
+
+Accept ADAM and Gabriel requests, authorized Haniel observations, Metatron evidence, policy and model metadata. Answer directly or delegate the smallest adequate plan through Cassiel. Submit uncertain conclusions to Uriel. Propose memory changes and automations. Challenge assumptions, preserve disagreements and label uncertainty. No self-grants, impersonation, unrestricted private data access, governance changes or self-approval.
+
+Acceptance tests — run offline, restart, retrieve permitted memories and switch between two local checkpoints mid-conversation. Verify the pin, citations, task continuity, denial of unauthorized tools, cancellation and recovery after failure. Test a smaller context and unsupported tools. Benchmark factual accuracy, confidence calibration, unnecessary refusals on benign tasks, delegation, latency and peak memory.
+
+### Approved capabilities
+
+1. Persistent conversational identity
+2. Cross-session continuity
+3. Dynamic context assembly
+4. Context compression with source preservation
+5. Adaptive reasoning depth
+6. Intent classification
+7. Ambiguity detection
+8. Clarification management
+9. Dynamic agent selection
+10. Parallel specialist delegation
+11. Dependency-aware task decomposition
+12. Deterministic tool selection
+13. Multimodal reasoning
+14. Multilingual communication
+15. Confidence calibration
+16. Independent answer verification
+17. Contradiction detection
+18. Evidence-backed response generation
+19. Hallucination mitigation
+20. Alternative hypothesis generation
+21. Counterfactual reasoning
+22. Causal reasoning
+23. Personal teaching and tutoring modes
+24. Adaptive communication style
+25. Proactive assistance under approved policies
+26. Context-aware interruption management
+27. Model-independent identity portability
+28. Cross-model response comparison
+29. Structured research workflows
+30. Resource-aware reasoning
+31. Offline documentation retrieval
+32. Long-running objective management
+33. Human feedback integration
+34. Self-evaluation and improvement proposals
+35. Cognitive workload management
+36. Conversation branching and restoration
+
 ## Model selection
 
 Choose a model for a role using the actual checkpoint, format, quantization, license, supported backend, context budget, memory demand, reliability and task quality. The system should not assume a model supports vision, tools or a native context length just because the family name suggests it.
