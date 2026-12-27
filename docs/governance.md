@@ -47,6 +47,43 @@ Example operation classes:
 
 Classify before processing; isolate intentionally restricted records; minimize by purpose; record source identity and revision; apply retention rules; keep evidence and logs free from secrets by default. Privacy filtering cannot guarantee anonymity. Contextual identifiers and combinations of data can remain sensitive even after obvious identifiers are removed.
 
+## D08 · Speech, screen and physical devices
+
+D08 · Option D approved · 2026-12-27. Raguel checks observe, interpret, remember, share and act independently for each sensor. Gabriel handles speech, Haniel perception and Sandalphon device interaction. Zadkiel minimizes data, Metatron retains permitted context, Raphael monitors sensor health and Uriel verifies consequential actions.
+
+P0 disables capture. P1 manual activation is the default. P2 grants a scoped session. P3 permits approved local ambient awareness. P4 permits only individually authorized automations. Wake words require opt-in. Continuous microphone, selected screen and camera access require session approval. Require revocable location consent, per-device sensor access and scoped desktop control.
+
+Require explicit authorization or an approved automation for communications. Require fresh confirmation for purchases and financial actions and fresh authenticated confirmation for physical security controls. Bound robotic actions and provide emergency stop. Design interfaces on the Z13 and defer physical embodiment.
+
+Acceptance tests — verify offline operation, indicators, session expiry, retention limits and immediate stop with simulated devices. Confirm that observation alone cannot authorize storage, disclosure or action.
+
+### Approved design capabilities
+
+1. Offline speech recognition
+2. Offline speech synthesis
+3. Wake-word engine
+4. Conversational interruption
+5. Multilingual interaction in English and Spanish
+6. Consented speaker differentiation
+7. Screen understanding
+8. Accessibility integration
+9. Multimodal fusion of authorized inputs
+10. Environmental context
+11. Sensory abstraction
+12. Ephemeral sensory buffers
+13. Privacy zones
+14. Visible capture indicators
+15. Universal sensory kill switch
+16. Consent dashboard with expiration
+17. Sensor provenance
+18. Physical device abstraction
+19. Spatial awareness
+20. Simulated device environment
+21. Attention management
+22. Sensory confidence scoring
+23. Spoofing resistance against recordings and displayed instructions
+24. Embodiment framework
+
 ## Release and failure behavior
 
 - No silent escalation to administrative tools, a larger permission scope, or a cloud provider.
