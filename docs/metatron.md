@@ -40,6 +40,57 @@ Acceptance test — correct one cited note, revoke it and restore a prior backup
 - Memory inspection shows ADAM sources, revisions and reasons for a belief.
 - Identity separation distinguishes explicit statements from inferred preferences.
 
+## A04 · Metatron design requirements
+
+A04 · Option D approved · 2026-12-27. Metatron maintains a portable knowledge system. Preserve readable originals and editable Markdown, version accepted claims in PostgreSQL, retain object references and evidence, journal changes and rebuild graph, temporal, full-text and vector indexes. Apply D05 memory and correction rules.
+
+Accept Sopheriel records, explicitly approved notes, verified results and ADAM corrections. Stage permitted feeds and agent history separately from accepted claims. Classify source, interpretation, confidence, sensitivity, validity and retention. Keep observations, declarations, verified facts, inferences, hypotheses, predictions, simulations, disputes, superseded claims and revocations distinct.
+
+Allow scoped reads, indexing, summaries, tagging, staged entries and approved reversible organization. Enforce retrieval permissions for Jophiel, Uriel and other clients. Version corrections. Require explicit authorization for permanent deletion and private publication. No blanket directory ingestion, privacy overrides or automatic promotion of generated claims.
+
+Use a private research-interest registry for approved sources, scheduled collection and cited briefings. Track duplicates, conflicts, missing citations, stale claims, backlog, growth, retrieval quality, synchronization, storage, backup integrity and privacy coverage on a knowledge health dashboard.
+
+Acceptance tests — read sources without a model or Obsidian, restore a verified backup to a clean environment, rebuild indexes, verify citations and confirm revoked content remains inaccessible across retrieval paths.
+
+### Approved capabilities
+
+1. Automatic knowledge ingestion
+2. Multimodal document understanding
+3. Optical character recognition
+4. Audio and video transcription
+5. Entity extraction
+6. Entity resolution and alias management
+7. Automatic relationship discovery
+8. Semantic duplicate detection
+9. Intelligent note consolidation
+10. Dynamic taxonomy management
+11. Automatic tagging
+12. Contextual backlink generation
+13. Orphaned knowledge discovery
+14. Knowledge gap identification
+15. Research recommendation generation
+16. Citation verification
+17. Source credibility evaluation
+18. Contradiction resolution workflows
+19. Hybrid semantic and keyword retrieval
+20. Retrieval reranking
+21. Query decomposition
+22. Adaptive context generation
+23. Cross-conversation continuity
+24. Multilingual knowledge retrieval
+25. Historical terminology preservation
+26. Personal knowledge timelines
+27. Geospatial knowledge relationships
+28. Automated freshness assessment
+29. Knowledge dependency tracking
+30. Information lifecycle management
+31. Offline corpus management
+32. Knowledge portability and migration
+33. Per-agent knowledge permissions
+34. Retrieval quality benchmarking
+35. Knowledge graph visualization
+36. Automated knowledge health reports
+
 ## Proposed capture workflow
 
 1. Save the unmodified input with source ID, capture time and provenance; keep original and derived content distinct.
