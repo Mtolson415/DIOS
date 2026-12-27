@@ -85,6 +85,37 @@ This sequence is an architecture contract, not a working integrated DIOS run.
 
 A conceptual job state machine is `proposed → authorized → queued → running → verifying → completed`. Any state may fail, and an eligible job may be cancelled; retry must not duplicate side effects. A terminal success state requires verification rather than a model assertion.
 
+## D06 · Task delivery and recovery
+
+D06 · Option D approved · 2026-12-27. Cassiel dispatches work, Raphael detects interruptions, Raguel revalidates authorization, Uriel verifies outcomes and Jeremiel reviews failures. If completion is uncertain, reconcile before retrying. Escalate unresolved outcomes to ADAM.
+
+Preserve intent, expected outcome, authorization scope and expiry, dependencies, environment, LUMINARY policy version, attempts, completion evidence, recovery class, cancellation conditions and memory versions. Stop obsolete or revoked work.
+
+R0 read-only — retry automatically within limits. R1 reproducible — restart safely. R2 reversible — verify state and resume from a checkpoint. R3 consequential — reconcile external effects and revalidate authority. R4 critical — require fresh human approval before repeating. R5 constitutional — halt for explicit ADAM intervention.
+
+Acceptance test — simulate a lost acknowledgement after an external write. Verify one effect, reject stale workers, and confirm cancellation survives restart. Compare local and distributed delivery.
+
+### Approved recovery capabilities
+
+1. Durable execution journal preserves task history.
+2. Distributed checkpointing saves resumable progress.
+3. Idempotency keys identify the same operation across retries where supported.
+4. Circuit breakers suspend failing dependencies.
+5. Exponential backoff with jitter spreads bounded retries.
+6. Dead-letter queue isolates persistent failures.
+7. Transactional outbox commits state changes and pending events together.
+8. Compensating transactions reverse eligible effects under valid authority.
+9. Dependency-aware recovery rechecks downstream work.
+10. Worker leases and fencing reject stale workers at the point of action.
+11. Approval expiration prevents reuse of expired grants.
+12. Resource-aware recovery checks power, memory and compute.
+13. Failure simulation exercises controlled interruptions.
+14. Recovery dashboard supports inspection, pause, resume and cancellation.
+15. Experiential failure learning lets Jeremiel propose improvements for review.
+16. Offline reconciliation resolves conflicts before disconnected nodes resume.
+17. Emergency global suspension stops dispatch and revokes outstanding authority.
+18. Recovery integrity verification rejects corrupt or inconsistent checkpoints.
+
 ## Tradeoffs
 
 Local inference limits dependency on outside providers but competes for finite memory and power. Cloud offloading can increase available capability but creates cost, privacy and availability dependencies. A unified schema simplifies coordination, while over-centralization can turn the policy or queue service into a single point of failure. DIOS should make these tradeoffs testable and explicit before scale.
