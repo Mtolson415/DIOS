@@ -51,6 +51,57 @@ Acceptance tests — disconnect inference and networking. Confirm local policy a
 23. Recovery and fail-safe operation
 24. Human-readable authorization explanations
 
+## A05 · Mikael design requirements
+
+A05 · Option D approved · 2026-12-27. Mikael protects authorized systems using defensive telemetry and scoped evidence. Keep essential detection, local logging and policy enforcement independent of inference, network access and Metatron. Raguel controls grants. Raphael coordinates recovery, Raziel prepares fixes, Uriel verifies results and Metatron receives sanitized briefs.
+
+M0 records, M1 investigates within scope and M2 alerts automatically. M3 permits reversible containment under standing policies. M4 requires explicit approval for consequential changes. M5 requires an authorized emergency policy. Preserve evidence and ADAM recovery access. No self-granted privileges.
+
+DIOS-wide post-quantum requirement — apply from design through release. Use native post-quantum protection or a mandatory approved post-quantum wrapper for services without native support. Verify both endpoints and every network leg. Block unprotected transfers and silent classical fallback. A gateway only covers the protected segment. Keep unsupported services local and isolated until coverage is verified.
+
+Track key establishment, authentication, artifact signatures and backup key protection separately. Use maintained implementations of standardized algorithms such as ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures. A transport wrapper does not upgrade stored signatures. Record coverage, gaps, owners and test evidence.
+
+Acceptance tests — confirm offline alerting with inference disabled. Verify that a missing wrapper or unsupported negotiation blocks transfer. Check signature validation and backup restore independently. Publish verified coverage only after tests pass.
+
+### Approved defensive capabilities
+
+1. Continuous security telemetry
+2. File integrity monitoring
+3. Configuration drift detection
+4. Asset inventory
+5. Software inventory
+6. Dependency security assessment
+7. Container runtime monitoring
+8. Network anomaly detection
+9. DNS security monitoring
+10. Authentication anomaly detection
+11. Privilege change monitoring
+12. Certificate expiration management
+13. Cryptographic configuration inventory
+14. Post-quantum protection enforcement and migration tracking
+15. Secrets exposure detection
+16. Data loss prevention
+17. Prompt injection detection
+18. Memory poisoning detection
+19. Model integrity verification
+20. MCP permission auditing
+21. Agent behavioral monitoring
+22. Supply-chain integrity verification
+23. Threat intelligence ingestion
+24. Detection rule management
+25. Security event correlation
+26. Incident timeline reconstruction
+27. Digital forensic evidence preservation
+28. Automated incident classification
+29. Reversible containment
+30. Recovery coordination
+31. Security posture scoring
+32. Compliance assessment
+33. False-positive evaluation
+34. Defensive control validation
+35. Security reporting dashboard
+36. Continuous defensive improvement proposals
+
 ## Trust model
 
 | Party / boundary | Trust assumption |
