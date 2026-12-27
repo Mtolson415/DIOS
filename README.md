@@ -43,11 +43,11 @@ This repository documents a **work in progress**. It is not a turnkey installati
 
 ## The intelligence layer
 
-[![DIOS responsibility map showing the ten established design roles and five proposed extensions](docs/diagrams/agent-roles.svg)](docs/agents.md)
+[![DIOS responsibility map showing the 18 approved design roles](docs/diagrams/agent-roles.svg)](docs/agents.md)
 
 Jophiel provides the reasoning and coordination role. Metatron organizes the knowledge and memory layer; Raziel supports software engineering; Raguel defines the governance boundary. The other roles cover defensive security, scoped security research, communication, archives, time and recovery.
 
-Agent names are **responsibilities, not separate mandatory model instances or unrestricted credentials**. The established roles are documented separately from five proposed extensions pending final architecture review.
+Agent names are **responsibilities, not separate mandatory model instances or unrestricted credentials**. [D02 option D](docs/agents.md) approves 18 roles, temporary workers, independent verification and reviewed capability changes. Deployment remains incremental.
 
 ## From a request to a verified outcome
 
@@ -88,7 +88,7 @@ The practical foundation comes first. Long-horizon Sovereign DIOS research is a 
 | Document | Contents |
 | --- | --- |
 | [System architecture](docs/architecture.md) | Service planes, lifecycle, trust boundaries, execution and deployment |
-| [Agent responsibility map](docs/agents.md) | Established responsibilities, candidate extensions and shared services |
+| [Agent responsibility map](docs/agents.md) | 18 approved responsibilities, acceptance tests and shared services |
 | [Metatron knowledge layer](docs/metatron.md) | Intake, classification, metadata, retrieval, GitHub/model catalogs and publishing |
 | [Security and governance](docs/governance.md) | Threat model, controls, tool permissions, data lifecycle and failure behavior |
 | [Local inference and stack](docs/stack.md) | Model roles, resource scheduling, offline operation and validation |
